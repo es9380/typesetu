@@ -1,84 +1,27 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en" data-theme="dark">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="dark light">
-<meta name="theme-color" content="#0F1117">
-<script>(function(){var t="dark";try{var s=localStorage.getItem("hcm_theme_v1");if(s==="light")t="light";else if(s==="dark")t="dark";}catch(e){}document.documentElement.setAttribute("data-theme",t);})();</script>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5.5' fill='%2315171c'/%3E%3Cpath d='M4 14.5 C7.5 7.8 16.5 7.8 20 14.5' stroke='white' stroke-width='1.9' stroke-linecap='round' fill='none'/%3E%3Cpath d='M3 16.8 H21' stroke='white' stroke-width='1.9' stroke-linecap='round' fill='none'/%3E%3Ccircle cx='7' cy='20.3' r='1.25' fill='white'/%3E%3Ccircle cx='12' cy='20.3' r='1.25' fill='white'/%3E%3Ccircle cx='17' cy='20.3' r='1.25' fill='white'/%3E%3C/svg%3E">
-<title>TypeSetu — Typing Practice for Government Exams</title>
-<meta name="google-site-verification" content="E7GIF0-RG6RuU_7ZbbEDcIGlGrbTajgk9xo6zbdzJoQ" />
-<meta name="description" content="Free typing test practice for Delhi Police HCM, SSC CHSL, SSC CGL DEST and RRB NTPC — exam-pattern tests, each scored its own exam way. No download, works in your browser.">
-<meta name="keywords" content="delhi police hcm typing, delhi police head constable ministerial typing test, hcm typing practice, typing test online">
-<link rel="canonical" href="https://es9380.github.io/typesetu/">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icons/icon-192.png">
-<meta property="og:title" content="TypeSetu — Typing Practice for Government Exams">
-<meta property="og:description" content="Free typing test practice for Delhi Police HCM, SSC CHSL, SSC CGL DEST and RRB NTPC — exam-pattern tests, each scored its own exam way. No download, works in your browser.">
-<meta property="og:url" content="https://es9380.github.io/typesetu/">
-<meta property="og:type" content="website">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="TypeSetu — Typing Practice for Government Exams">
-<meta name="twitter:description" content="Free typing test practice for Delhi Police HCM, SSC CHSL, SSC CGL DEST and RRB NTPC — exam-pattern tests, each scored its own exam way. No download, works in your browser.">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebApplication",
-  "name": "TypeSetu",
-  "url": "https://es9380.github.io/typesetu/",
-  "applicationCategory": "EducationalApplication",
-  "operatingSystem": "Any",
-  "description": "Free typing test practice for Delhi Police HCM, SSC CHSL, SSC CGL DEST and RRB NTPC — exam-pattern tests, each scored its own exam way. No download, works in your browser.",
-  "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "INR"
-  }
-}
-</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<script type="importmap">
-{
-  "imports": {
-    "firebase/app": "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js",
-    "firebase/auth": "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js",
-    "firebase/firestore": "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js"
-  }
-}
-</script>
-<link rel="stylesheet" href="styles/tokens.css">
-<link rel="stylesheet" href="styles/base.css">
-<link rel="stylesheet" href="styles/layout.css">
-<link rel="stylesheet" href="styles/components.css">
-<link rel="stylesheet" href="styles/home.css">
-<link rel="stylesheet" href="styles/guide.css">
-<link rel="stylesheet" href="styles/arena.css">
-<link rel="stylesheet" href="styles/studio.css">
-<link rel="stylesheet" href="styles/progress.css">
-<link rel="stylesheet" href="styles/ncrtc.css">
-<link rel="stylesheet" href="styles/vocab.css">
-<!-- Preload the one module every visit needs so the home view paints sooner -->
-<link rel="modulepreload" href="app.js">
-</head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0A1511" />
+  <meta name="description" content="TypeSetu — daily typing practice for Delhi Police HCM, SSC CHSL, SSC CGL DEST and RRB NTPC." />
+  <meta name="google-site-verification" content="E7GIF0-RG6RuU_7ZbbEDcIGlGrbTajgk9xo6zbdzJoQ" />
+  <title>TypeSetu — typing practice for government exams</title>
+  <link rel="icon" href="./assets/icon-2Esu_MjM.svg" type="image/svg+xml" />
+  <script>
+    try {
+      var raw = localStorage.getItem("tsn_theme_v1");
+      var t = raw ? JSON.parse(raw) : null;
+      if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,500&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script type="module" crossorigin src="./assets/index-c0rhr2sV.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-D-v36hMT.css">
+<link rel="manifest" href="./manifest.webmanifest"><script id="vite-plugin-pwa:register-sw" src="./registerSW.js"></script></head>
 <body>
-<a class="skip-link" href="#app">Skip to content</a>
-<header class="site-header" id="siteHeader"></header>
-<main id="app" tabindex="-1"></main>
-<footer class="site-footer">
-  <div class="footer-in">
-    <span>© 2026 TypeSetu · v26</span>
-    <nav>
-      <a href="#/arena">Exam Arena</a>
-      <a href="#/studio">Training Studio</a>
-      <a href="#/progress">Progress</a>
-      <a href="#/guide">Exam Guide</a>
-    </nav>
-    <span style="margin-left:auto">Free practice · No sign-up needed</span>
-  </div>
-</footer>
-<script type="module" src="app.js"></script>
+  <div id="root"></div>
 </body>
 </html>
