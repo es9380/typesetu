@@ -20,7 +20,9 @@
 {"@type":"Question","name":"What speed is required in the RRB NTPC CBTST?","acceptedAnswer":{"@type":"Answer","text":"The required speed is 30 words per minute in English (25 WPM in Hindi), calculated as net speed after mistake deductions."}},
 {"@type":"Question","name":"How is net speed calculated in the RRB NTPC typing test?","acceptedAnswer":{"@type":"Answer","text":"Mistakes in the first 5% of the words typed are ignored. Every remaining mistake (a full mistake counts 1, a half mistake counts 0.5) deducts 10 words: net speed = (words typed − final mistakes × 10) ÷ minutes."}},
 {"@type":"Question","name":"Is backspace allowed in the RRB NTPC typing test?","acceptedAnswer":{"@type":"Answer","text":"No. Editing tools, including backspace, are disabled in the CBTST — what you type stands. TypeSetu's RRB NTPC tests lock editing in exactly the same way so you practise under the real condition."}},
-{"@type":"Question","name":"Is TypeSetu free? Do I need an account to practise?","acceptedAnswer":{"@type":"Answer","text":"TypeSetu is completely free and you can practise without an account with no account. Creating a free account only adds progress sync across your devices."}}]}
+{"@type":"Question","name":"Is TypeSetu free? Do I need an account to practise?","acceptedAnswer":{"@type":"Answer","text":"TypeSetu is completely free and you can practise without an account. Creating a free account only adds progress sync across your devices."}},
+{"@type": "Question", "name": "How many mistakes does the 5% allowance forgive in CBTST?", "acceptedAnswer": {"@type": "Answer", "text": "Mistakes equal to 5% of the words you type are ignored: type 300 words and your first 15 weighted mistakes are free; type 400 words and the allowance is 20. Only mistakes beyond the allowance deduct 10 words each from your net speed."}},
+{"@type": "Question", "name": "Can I qualify in CBTST by typing very fast with many mistakes?", "acceptedAnswer": {"@type": "Answer", "text": "Usually not. Typing 380 words with 35 weighted mistakes leaves 16 final mistakes after the 19-word allowance, so net speed is (380 − 160) ÷ 10 = 22 WPM — below the 30 WPM line despite the high gross speed."}}]}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -121,6 +123,46 @@ footer{max-width:920px;margin:0 auto;padding:28px 20px 36px;color:var(--muted);f
 </ul>
 </div>
 
+
+<h2>A worked CBTST result, step by step</h2>
+<div class="card">
+<p><strong>Candidate A</strong> types 340 words with 20 full and 8 half mistakes. Weighted mistakes = 20 + ½ × 8 = 24. The free allowance is 5% of 340 = 17, so final mistakes = 24 − 17 = 7. Net speed = (340 − 7 × 10) ÷ 10 = <strong>27 WPM — below the 30 WPM line</strong>. A typed fast enough; the mistakes after the allowance cost 7 WPM and the verdict.</p>
+<p><strong>Candidate B</strong> types 360 words with 14 full and 6 half mistakes: weighted = 17, allowance = 5% of 360 = 18. Since 17 is inside the allowance, final mistakes = 0 and net speed = 360 ÷ 10 = <strong>36 WPM — qualified</strong>, with the allowance absorbing every error. The CBTST rewards this profile deliberately: steady typing whose errors stay within the first 5% costs nothing at all.</p>
+</div>
+
+<h2>Your free allowance, in numbers</h2>
+<div class="card">
+<table>
+<tr><th>Words typed</th><th>Weighted mistakes forgiven (5%)</th></tr>
+<tr><td>300</td><td>15</td></tr>
+<tr><td>340</td><td>17</td></tr>
+<tr><td>360</td><td>18</td></tr>
+<tr><td>400</td><td>20</td></tr>
+</table>
+<p>Two consequences follow. First, typing more words grows your allowance as well as your speed — one more reason the CBTST favours candidates who keep moving. Second, the allowance is a cushion, not a target: every weighted mistake beyond it deducts a full WPM from your net speed in the 10-minute test.</p>
+</div>
+
+<h2>Typing with no Backspace: mistakes that hurt CBTST candidates</h2>
+<div class="card">
+<ul>
+<li><strong>Stopping after an error.</strong> With editing locked, a pause fixes nothing and the clock keeps running. The scored skill is recovery: eyes forward, next word, immediately.</li>
+<li><strong>Retyping a wrong word "correctly" after it.</strong> The retyped word is scored as an extra word — a second full mistake stacked on the first. One error should only ever cost one word.</li>
+<li><strong>Looking down at the keyboard after a slip.</strong> You lose your line in the passage, and the next two words are typed from memory — usually wrong as well. Most CBTST error clusters start this way.</li>
+<li><strong>Starting at full sprint.</strong> The first minute sets your error pattern for ten. Candidates who settle for 20 seconds before lifting the pace consistently keep more of their allowance intact.</li>
+<li><strong>Practising with Backspace on.</strong> Correction habits learned in normal typing do not transfer — they become pauses and double-words under CBTST rules. Practise locked, exactly as TypeSetu's RRB tests are.</li>
+</ul>
+</div>
+
+<h2>A no-Backspace practice routine</h2>
+<div class="card">
+<ul>
+<li><strong>Daily:</strong> one full 10-minute CBTST mock in the <a href="https://es9380.github.io/typesetu/#/hub/rrb">RRB NTPC hub</a>, editing locked, whatever happens — no restarting a bad attempt.</li>
+<li><strong>The slow-forward drill (5 minutes):</strong> type at 85% of your speed with one rule — never stop, never look back. Finishing with errors is success; pausing is failure.</li>
+<li><strong>Read-ahead work (5 minutes):</strong> type while deliberately looking one word ahead of your fingers. This single habit removes most lost-line clusters.</li>
+<li><strong>After each mock:</strong> note where your mistakes clustered — beginning, middle or final two minutes — and aim the next day's drill at that segment.</li>
+</ul>
+<p>Your target profile is Candidate B's: gross speed in the mid-30s with weighted mistakes inside the allowance. Speed beyond that is only useful once the errors are under control.</p>
+</div>
 <h2>Frequently asked questions</h2>
 <details><summary>What is the minimum word count in RRB NTPC CBTST?</summary><p>The prescribed passage is about 300 words in 10 minutes. On TypeSetu, every practice attempt is scored in full.</p></details>
 <details><summary>What speed is required?</summary><p>30 WPM net in English, after mistake deductions.</p></details>
@@ -129,6 +171,8 @@ footer{max-width:920px;margin:0 auto;padding:28px 20px 36px;color:var(--muted);f
 <details><summary>Is TypeSetu free? Do I need an account?</summary><p>Completely free, and you can practise without an account. A free account only syncs your progress across devices.</p></details>
 <details><summary>Does TypeSetu offer Hindi typing for RRB NTPC?</summary><p>TypeSetu currently offers English typing practice only.</p></details>
 
+<details><summary>How many mistakes does the 5% allowance forgive in CBTST?</summary><p>Mistakes equal to 5% of the words you type are ignored: type 300 words and your first 15 weighted mistakes are free; type 400 words and the allowance is 20. Only mistakes beyond the allowance deduct 10 words each from your net speed.</p></details>
+<details><summary>Can I qualify in CBTST by typing very fast with many mistakes?</summary><p>Usually not. Typing 380 words with 35 weighted mistakes leaves 16 final mistakes after the 19-word allowance, so net speed is (380 − 160) ÷ 10 = 22 WPM — below the 30 WPM line despite the high gross speed.</p></details>
 <h2>Practise other exams on TypeSetu</h2>
 <div class="others">
 <a href="https://es9380.github.io/typesetu/delhi-police-hcm-typing-test/">Delhi Police HCM Typing Test</a>
@@ -144,7 +188,7 @@ footer{max-width:920px;margin:0 auto;padding:28px 20px 36px;color:var(--muted);f
 <a href="https://es9380.github.io/typesetu/delhi-police-hcm-marks-calculator/">HCM marks calculator</a>
 <a href="https://es9380.github.io/typesetu/ssc-typing-error-calculator/">SSC error calculator</a>
 </div>
-<p>Last reviewed: 5 December 2026. TypeSetu is an independent practice website; confirm the current official notification before your exam.</p>
+<p>Last reviewed: 8 December 2026. TypeSetu is an independent practice website; confirm the current official notification before your exam.</p>
 </main>
 <footer>This page is part of TypeSetu — free typing practice for Delhi Police HCM, SSC CHSL, SSC CGL DEST and RRB NTPC.<br>TypeSetu is an independent practice website and is not affiliated with the Railway Recruitment Boards or any government body. Exam patterns are summarised from official notifications for practice guidance — always confirm the current notification.</footer>
 </body>
