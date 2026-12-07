@@ -58,10 +58,38 @@ footer{border-top:1px solid var(--line);color:var(--muted);padding:28px 20px;tex
 </select></div></div><div class="result" id="out" aria-live="polite"></div>
 <p class="note">SSC formula: error % = (full mistakes + 0.5 × half mistakes) ÷ words × 100, where words = keystrokes ÷ 5.</p></section>
 <script>
-function calc(){const k=+document.getElementById('keys').value||0,f=+document.getElementById('full').value||0,h=+document.getElementById('half').value||0,cap=+document.getElementById('cap').value,w=k/5,weighted=f+.5*h,err=w?weighted/w*100:0;
+function calc(){const k=+document.getElementById('keys').value||0,f=+document.getElementById('full').value||0,h=+document.getElementById('half').value||0,cap=+document.getElementById('cap').value,w=k/5,weighted=f+.5*h,err=w?Math.round(weighted/w*1000)/10:0;
 document.getElementById('out').innerHTML='<div class="stat"><b>'+w.toFixed(0)+'</b><span>Words</span></div><div class="stat"><b>'+weighted.toFixed(1)+'</b><span>Weighted mistakes</span></div><div class="stat"><b>'+err.toFixed(1)+'%</b><span>Error %</span></div><div class="stat"><b class="'+(err<=cap?'ok':'bad')+'">'+(err<=cap?'Within limit':'Over limit')+'</b><span>'+cap+'% cap</span></div>';}
 ['keys','full','half','cap'].forEach(id=>document.getElementById(id).addEventListener('input',calc));calc();
 </script>
+
+<section class="card"><h2>How SSC error percentage works</h2>
+<p>SSC does not qualify you on speed. It qualifies you on how much of what you typed is wrong. Mistakes are weighted first: <strong>weighted mistakes = full mistakes + 0.5 × half mistakes</strong>. Then <strong>error % = weighted mistakes ÷ words × 100</strong>, where words = keystrokes ÷ 5. A full mistake is a word that is wrong as a word — misspelled (even by one letter), skipped, or extra. A half mistake is a slip of presentation only: a wrong capital, a missing comma, a spacing error, where the word itself is right.</p>
+<p>The weighting exists because SSC judges data-entry reliability, not perfectionism: a mistyped digit in a word corrupts the record (full), while a capitalisation slip usually does not (half). Knowing which of your errors are which is the first step to fixing the expensive ones.</p></section>
+<section class="card"><h2>Worked example 1 — the calculator's default numbers</h2>
+<p>1,750 keystrokes with 12 full and 6 half mistakes. Words = 1,750 ÷ 5 = 350. Weighted mistakes = 12 + 0.5 × 6 = 15. Error % = 15 ÷ 350 × 100 = <strong>4.3%</strong> — comfortably inside the SSC CHSL UR limit of 7%. This is roughly the profile of a candidate who types the full CHSL passage with a handful of spelling slips and a few missed capitals.</p></section>
+<section class="card"><h2>Worked example 2 — one result, three different verdicts</h2>
+<p>2,000 keystrokes with 55 full and 20 half mistakes. Words = 400. Weighted mistakes = 55 + 10 = 65. Error % = 65 ÷ 400 × 100 = <strong>16.3%</strong>. Against CHSL limits (7% UR / 10% reserved) this fails outright. Against normal CGL DEST limits (20% UR) it passes. Against the tighter CPT + DEST limits (5% UR) it fails by a wide margin. Same typing, three verdicts — which is why this calculator asks you to pick the exact standard before it judges you.</p></section>
+<section class="card"><h2>Every standard, with its mistake budget</h2>
+<ul>
+<li><strong>SSC CHSL — UR, 7%</strong> of a 350-word passage: at most <strong>24.5</strong> weighted mistakes.</li>
+<li><strong>SSC CHSL — Reserved, 10%</strong> of 350 words: at most <strong>35</strong> weighted mistakes.</li>
+<li><strong>CGL DEST — UR, 20%</strong> of a 400-word passage: at most <strong>80</strong> weighted mistakes.</li>
+<li><strong>CGL DEST — OBC/EWS, 25%</strong> of 400 words: at most <strong>100</strong>.</li>
+<li><strong>CGL DEST — Others, 30%</strong> of 400 words: at most <strong>120</strong>.</li>
+<li><strong>CPT + DEST — UR, 5%</strong> of 400 words: at most <strong>20</strong> — the strictest standard SSC uses.</li>
+<li><strong>CPT + DEST — Others, 7%</strong> of 400 words: at most <strong>28</strong>.</li>
+<li><strong>CPT + DEST — PwBD, 10%</strong> of 400 words: at most <strong>40</strong>.</li>
+</ul></section>
+<section class="card"><h2>Counting mistakes users make</h2>
+<ul>
+<li><strong>Calling a one-letter spelling error a half mistake</strong> — it is full. Only capitalisation, punctuation and spacing slips are half.</li>
+<li><strong>Forgetting the untyped tail</strong> — words you never reach count as skipped full mistakes, so an unfinished passage is scored on its full length, not just what you typed.</li>
+<li><strong>Checking against the wrong category</strong> — a result that passes DEST's 20% can fail CHSL's 7%; always select your real standard.</li>
+<li><strong>Rounding in your favour</strong> — 7.04% is over a 7% limit. Keep a margin of at least a full percentage point in practice.</li>
+</ul>
+<div class="actions"><a class="btn" href="https://es9380.github.io/typesetu/#/hub/chsl">Practise CHSL tests</a><a class="btn secondary" href="https://es9380.github.io/typesetu/#/hub/cgl">Practise CGL DEST tests</a></div></section>
+
 <h2>Frequently asked questions</h2>
 <details><summary>What is a half mistake?</summary><p>A capitalisation, punctuation or spacing slip alone counts as half a mistake.</p></details><details><summary>What is a full mistake?</summary><p>A wrong or misspelled word, skipped word or extra word counts as a full mistake.</p></details><details><summary>How is SSC error percentage calculated?</summary><p>Error percentage is full mistakes plus half of half-mistakes, divided by words typed, multiplied by 100.</p></details>
 <h2>Free typing tools</h2><div class="links">
@@ -78,7 +106,7 @@ document.getElementById('out').innerHTML='<div class="stat"><b>'+w.toFixed(0)+'<
 <a href="https://es9380.github.io/typesetu/ssc-cgl-typing-test/">SSC CGL DEST typing test</a>
 <a href="https://es9380.github.io/typesetu/rrb-ntpc-typing-test/">RRB NTPC typing test</a>
 </div>
-<p class="note">Last reviewed: 5 December 2026.</p>
+<p class="note">Last reviewed: 8 December 2026.</p>
 </main>
 <footer>TypeSetu is an independent practice website and is not affiliated with SSC, Delhi Police, Railway Recruitment Boards or any government body. Always confirm the current official notification for your exam.</footer>
 </body>
