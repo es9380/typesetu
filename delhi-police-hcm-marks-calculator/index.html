@@ -54,10 +54,38 @@ footer{border-top:1px solid var(--line);color:var(--muted);padding:28px 20px;tex
 <p class="note">HCM formula: words = keystrokes ÷ 5; net WPM = (words − 10 × mistakes) ÷ minutes. Below 30 net WPM does not qualify.</p></section>
 <script>
 function marks(n){if(n<30)return 0;if(n<31)return 10;if(n<=35)return 12;if(n<=40)return 15;if(n<=45)return 18;if(n<=50)return 21;return 25;}
-function calc(){const k=+document.getElementById('keys').value||0,m=Math.max(+document.getElementById('mins').value||0,.01),e=+document.getElementById('mistakes').value||0,w=k/5,g=w/m,n=Math.max(0,(w-10*e)/m),mk=marks(n);
-document.getElementById('out').innerHTML='<div class="stat"><b>'+g.toFixed(1)+'</b><span>Gross WPM</span></div><div class="stat"><b>'+n.toFixed(1)+'</b><span>Net WPM</span></div><div class="stat"><b>'+mk+' / 25</b><span>HCM marks</span></div><div class="stat"><b class="'+(n>=30?'ok':'bad')+'">'+(n>=30?'Qualified':'Below bar')+'</b><span>30 WPM needed</span></div>';}
+function calc(){const k=+document.getElementById('keys').value||0,mv=document.getElementById('mins').value,m=+mv||0,e=+document.getElementById('mistakes').value||0,w=k/5,out=document.getElementById('out');
+if(mv.trim()===''||!(m>0)){out.innerHTML='<div class="stat"><b>—</b><span>Gross WPM</span></div><div class="stat"><b>—</b><span>Net WPM</span></div><div class="stat"><b>—</b><span>HCM marks</span></div><div class="stat"><b>—</b><span>30 WPM needed</span></div>';return;}
+const g=w/m,n=Math.max(0,(w-10*e)/m),mk=marks(n);
+out.innerHTML='<div class="stat"><b>'+g.toFixed(1)+'</b><span>Gross WPM</span></div><div class="stat"><b>'+n.toFixed(1)+'</b><span>Net WPM</span></div><div class="stat"><b>'+mk+' / 25</b><span>HCM marks</span></div><div class="stat"><b class="'+(n>=30?'ok':'bad')+'">'+(n>=30?'Qualified':'Below bar')+'</b><span>30 WPM needed</span></div>';}
 ['keys','mins','mistakes'].forEach(id=>document.getElementById(id).addEventListener('input',calc));calc();
 </script>
+
+<section class="card"><h2>How the HCM formula works</h2>
+<p>Delhi Police HCM typing is scored in three steps. First, your keystrokes become words: <strong>words = keystrokes ÷ 5</strong> (spaces count as keystrokes). Second, every full mistake — and HCM has <em>only</em> full mistakes, never half — removes 10 words: <strong>net words = words − 10 × mistakes</strong>. Third, divide by the 10 minutes: <strong>net WPM = net words ÷ minutes</strong>, and the marks table converts that speed into marks out of 25.</p>
+<p>One consequence is worth memorising: in a 10-minute test, <strong>each mistake costs exactly 1 WPM of net speed</strong> (10 words ÷ 10 minutes). Eight mistakes is not a small blemish — it is 8 WPM, often two full marks bands.</p></section>
+<section class="card"><h2>Worked example 1 — the calculator's default numbers</h2>
+<p>2,200 keystrokes in 10 minutes with 8 full mistakes. Words = 2,200 ÷ 5 = 440. Gross WPM = 44.0. Net WPM = (440 − 10 × 8) ÷ 10 = (440 − 80) ÷ 10 = <strong>36.0</strong>. The marks table gives 36–40 WPM = <strong>15 marks</strong>. Qualified comfortably — but look at what the mistakes cost: mistake-free, the same typing would have scored 44 net and 18 marks.</p></section>
+<section class="card"><h2>Worked example 2 — buying marks without typing faster</h2>
+<p>A candidate types 2,600 keystrokes with 12 mistakes: words = 520, gross = 52.0, net = (520 − 120) ÷ 10 = <strong>40.0 → 15 marks</strong>. Now the same candidate, same speed, but only 6 mistakes: net = (520 − 60) ÷ 10 = <strong>46.0 → 21 marks</strong>. Six fewer mistakes bought six marks — the equivalent of typing 600 extra keystrokes perfectly. At higher speeds, accuracy work is almost always the cheaper way to gain marks.</p></section>
+<section class="card"><h2>Your mistake budget at common speeds</h2>
+<div class="grid">
+<div class="stat"><b>40 gross</b><span>≤ 10 mistakes to hold 30 net</span></div>
+<div class="stat"><b>44 gross</b><span>≤ 14 mistakes to hold 30 net</span></div>
+<div class="stat"><b>48 gross</b><span>≤ 18 mistakes to hold 30 net</span></div>
+<div class="stat"><b>52 gross</b><span>≤ 22 mistakes to hold 30 net</span></div>
+</div>
+<p>Read the budget the other way for full marks: 51 net WPM needs words − 10 × mistakes ≥ 510 — for example 560 words with at most 5 mistakes. That is why toppers are not always the fastest typists in the hall; they are the ones whose mistake count stays in single figures.</p></section>
+<section class="card"><h2>What to do with your number</h2>
+<ul>
+<li><strong>Below 30 net:</strong> do not chase speed. Type at 85% of your pace until mistakes fall — net WPM rises when the penalty shrinks.</li>
+<li><strong>30–35 net (10–12 marks):</strong> you are qualified but leaving marks behind; one fewer mistake per minute is worth a band.</li>
+<li><strong>36–45 net (15–18 marks):</strong> alternate one speed session with one accuracy session; check Paper View scores separately, since the real test is paper-to-screen.</li>
+<li><strong>46+ net (21–25 marks):</strong> protect it — full mocks under exam conditions, and drill only your personal mistake words.</li>
+</ul>
+<p>Common calculator errors: counting a capitalisation slip as a "half mistake" (HCM has none — it is a full mistake), entering gross WPM where keystrokes belong, and forgetting that an untyped tail earns nothing — the test only counts what you actually typed.</p>
+<div class="actions"><a class="btn" href="https://es9380.github.io/typesetu/#/hub/hcm">Practise HCM mocks with this scoring</a><a class="btn secondary" href="https://es9380.github.io/typesetu/delhi-police-hcm-typing-test/">HCM typing test guide</a></div></section>
+
 <h2>Frequently asked questions</h2>
 <details><summary>What net speed qualifies in HCM?</summary><p>At least 30 net WPM is needed to qualify.</p></details><details><summary>How many marks does 51 net WPM give?</summary><p>51 net WPM and above gives the full 25 marks under the marks bands used by TypeSetu.</p></details><details><summary>Are there half mistakes in HCM?</summary><p>No. Every mistake counts in full.</p></details>
 <h2>Free typing tools</h2><div class="links">
@@ -74,7 +102,7 @@ document.getElementById('out').innerHTML='<div class="stat"><b>'+g.toFixed(1)+'<
 <a href="https://es9380.github.io/typesetu/ssc-cgl-typing-test/">SSC CGL DEST typing test</a>
 <a href="https://es9380.github.io/typesetu/rrb-ntpc-typing-test/">RRB NTPC typing test</a>
 </div>
-<p class="note">Last reviewed: 5 December 2026.</p>
+<p class="note">Last reviewed: 8 December 2026.</p>
 </main>
 <footer>TypeSetu is an independent practice website and is not affiliated with SSC, Delhi Police, Railway Recruitment Boards or any government body. Always confirm the current official notification for your exam.</footer>
 </body>
