@@ -53,10 +53,44 @@ footer{border-top:1px solid var(--line);color:var(--muted);padding:28px 20px;tex
 </div><div class="result" id="out" aria-live="polite"></div>
 <p class="note">Net WPM here uses the common 10-words-per-mistake penalty used in HCM and RRB-style scoring. SSC tests use error percentage instead.</p></section>
 <script>
-const ids=['keys','mins','mistakes'];function calc(){const k=+document.getElementById('keys').value||0,m=Math.max(+document.getElementById('mins').value||0,.01),e=+document.getElementById('mistakes').value||0,w=k/5,g=w/m,n=Math.max(0,(w-10*e)/m);
-document.getElementById('out').innerHTML='<div class="stat"><b>'+w.toFixed(0)+'</b><span>Words</span></div><div class="stat"><b>'+g.toFixed(1)+'</b><span>Gross WPM</span></div><div class="stat"><b>'+n.toFixed(1)+'</b><span>Net WPM</span></div><div class="stat"><b>'+Math.round(k/(m/60)).toLocaleString('en-IN')+'</b><span>Key depressions/hour</span></div>';}
+const ids=['keys','mins','mistakes'];function calc(){const k=+document.getElementById('keys').value||0,mv=document.getElementById('mins').value,m=+mv||0,e=+document.getElementById('mistakes').value||0,w=k/5,out=document.getElementById('out');
+if(mv.trim()===''||!(m>0)){out.innerHTML='<div class="stat"><b>'+w.toFixed(0)+'</b><span>Words</span></div><div class="stat"><b>—</b><span>Gross WPM</span></div><div class="stat"><b>—</b><span>Net WPM</span></div><div class="stat"><b>—</b><span>Key depressions/hour</span></div>';return;}
+const g=w/m,n=Math.max(0,(w-10*e)/m);
+out.innerHTML='<div class="stat"><b>'+w.toFixed(0)+'</b><span>Words</span></div><div class="stat"><b>'+g.toFixed(1)+'</b><span>Gross WPM</span></div><div class="stat"><b>'+n.toFixed(1)+'</b><span>Net WPM</span></div><div class="stat"><b>'+Math.round(k/(m/60)).toLocaleString('en-IN')+'</b><span>Key depressions/hour</span></div>';}
 ids.forEach(id=>document.getElementById(id).addEventListener('input',calc));calc();
 </script>
+
+<section class="card"><h2>Where these formulas come from</h2>
+<p>Typing speed needs a fixed definition of a "word", because real words vary in length. The convention used by Indian government typing tests is <strong>one word = 5 keystrokes, including spaces</strong> — close to the average English word of about 4.7 letters plus the space that follows it. Everything else is built on that:</p>
+<ul>
+<li><strong>Words</strong> = keystrokes ÷ 5</li>
+<li><strong>Gross WPM</strong> = words ÷ minutes — raw speed, before any penalty</li>
+<li><strong>Net WPM</strong> = (words − 10 × mistakes) ÷ minutes — the HCM/RRB-style penalty of ten words per mistake</li>
+<li><strong>KDPH</strong> (key depressions per hour) = keystrokes scaled to 60 minutes — the unit older data-entry notifications use</li>
+</ul></section>
+<section class="card"><h2>Worked example 1 — the calculator's default numbers</h2>
+<p>2,000 keystrokes in 10 minutes with 10 mistakes. Words = 2,000 ÷ 5 = <strong>400</strong>. Gross WPM = 400 ÷ 10 = <strong>40.0</strong>. Net WPM = (400 − 10 × 10) ÷ 10 = <strong>30.0</strong> — exactly the Delhi Police HCM and RRB NTPC qualifying line. KDPH = 2,000 ÷ (10 ÷ 60) = <strong>12,000</strong>. Notice the lesson hiding in this example: at 40 gross, ten mistakes are the entire difference between qualifying and going home.</p></section>
+<section class="card"><h2>Worked example 2 — why short tests flatter you</h2>
+<p>1,500 keystrokes in 5 minutes with 4 mistakes. Words = 300. Gross WPM = 300 ÷ 5 = <strong>60.0</strong>. Net WPM = (300 − 40) ÷ 5 = <strong>52.0</strong>. KDPH = <strong>18,000</strong>. A 52 net looks like full-marks territory — but it was earned over five minutes, not ten. Fatigue, a harder passage section, or one bad minute in a full-length test typically pulls a score like this down by 4–8 WPM, so always confirm a calculator result with a full-length mock before trusting it.</p></section>
+<section class="card"><h2>What your net WPM means</h2>
+<div class="grid">
+<div class="stat"><b>Below 20</b><span>Building the basics</span></div>
+<div class="stat"><b>20–29</b><span>Below the exam line</span></div>
+<div class="stat"><b>30–35</b><span>Qualifying zone — HCM / RRB</span></div>
+<div class="stat"><b>36–45</b><span>Middle HCM marks bands</span></div>
+<div class="stat"><b>46–50</b><span>21 of 25 HCM marks</span></div>
+<div class="stat"><b>51+</b><span>Full 25 HCM marks</span></div>
+</div>
+<p>These bands are for net-WPM exams. SSC CHSL and CGL DEST do not qualify you on WPM at all — they use error percentage — so if you are preparing for SSC, this calculator tells you your speed, but the SSC error calculator tells you your verdict.</p></section>
+<section class="card"><h2>Calculation mistakes to avoid</h2>
+<ul>
+<li><strong>Counting keystrokes without spaces</strong> — spaces are keystrokes; leaving them out understates your words by roughly a sixth.</li>
+<li><strong>Entering corrected errors as mistakes</strong> — if you backspaced and fixed it, the final text is what is judged in most tests.</li>
+<li><strong>Comparing a 1-minute net with a 10-minute net</strong> — short tests systematically overstate exam speed.</li>
+<li><strong>Using net WPM for SSC</strong> — CHSL and DEST verdicts come from error percentage, not WPM.</li>
+</ul>
+<div class="actions"><a class="btn" href="https://es9380.github.io/typesetu/typing-test/">Measure a real score — typing test</a><a class="btn secondary" href="https://es9380.github.io/typesetu/ssc-typing-error-calculator/">SSC error calculator</a></div></section>
+
 <h2>Frequently asked questions</h2>
 <details><summary>How many keystrokes make one word?</summary><p>Typing tests commonly count five keystrokes, including spaces, as one word.</p></details><details><summary>What is KDPH?</summary><p>KDPH means key depressions per hour: total keystrokes scaled to one hour.</p></details><details><summary>Does SSC use net WPM?</summary><p>SSC typing is mainly judged by error percentage, so use the SSC error calculator for CHSL and CGL DEST.</p></details>
 <h2>Free typing tools</h2><div class="links">
@@ -73,7 +107,7 @@ ids.forEach(id=>document.getElementById(id).addEventListener('input',calc));calc
 <a href="https://es9380.github.io/typesetu/ssc-cgl-typing-test/">SSC CGL DEST typing test</a>
 <a href="https://es9380.github.io/typesetu/rrb-ntpc-typing-test/">RRB NTPC typing test</a>
 </div>
-<p class="note">Last reviewed: 5 December 2026.</p>
+<p class="note">Last reviewed: 8 December 2026.</p>
 </main>
 <footer>TypeSetu is an independent practice website and is not affiliated with SSC, Delhi Police, Railway Recruitment Boards or any government body. Always confirm the current official notification for your exam.</footer>
 </body>
